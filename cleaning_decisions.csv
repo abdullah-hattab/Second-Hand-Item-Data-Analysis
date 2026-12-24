@@ -1,0 +1,18 @@
+step,rule / decision,rows affected
+Text,Trimmed/collapsed whitespace in all text columns,1801
+Text,"Missing description recorded as ""Unknown""",3
+Currency,"Spelling variants mapped to ISO codes (NIS/₪/Shekel→ILS, dollar→USD)",101
+Currency,"Missing/""Unknown"" currency assumed to be ILS (flag: currency_assumed)",35
+Price,"Removed thousands separators / trailing dots, text → number",17
+Price,Price ≤ 0 is invalid → blank,1
+Age,"Units converted to years (""6 months"" → 0.5), ""Unknown"" → blank",52
+Age,Negative age is invalid → blank,0
+Condition,"Text / ""4 — Good"" / ""4.0"" → integer score",51
+Condition,Score outside 1–5 is invalid → blank (['9']),1
+Price,Converted to ILS with the rate table (column price_ils),1767
+Category,115 labels mapped to 10 official categories + Vehicles,424
+Category,Cars filed under another category moved to Vehicles,7
+Duplicates,Fully identical records removed,0
+Duplicates,Same title + price across students flagged (kept),11
+Outliers,IQR flags added (price overall / within category / age); flagged items kept,227
+Outliers,"Removed ""chicken farm"" (800,000 ILS, a business property, not a consumer item)",1
